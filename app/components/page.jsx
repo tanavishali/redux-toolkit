@@ -6,10 +6,11 @@ import { useSelector, useDispatch } from "react-redux";
 
 import { increment, decrement } from "../redux/counterslice";
 import { Button  } from "@mui/material";
+import { useRouter } from "next/navigation";
 
 
 export default function Counter(){
-
+const router=useRouter();
 const count=useSelector((state)=>state.counter.value);
 
 const dispatch=useDispatch();
@@ -24,7 +25,7 @@ console.log('counter value',count);
       <h1>Counter: {count}</h1>
 <Button onClick={()=>dispatch(increment())}>incriment</Button>
 <Button onClick={()=>dispatch(decrement())}>decrement</Button>
-
+<Button onClick={()=>{router.back()}}>back</Button>
 </>
 
   )

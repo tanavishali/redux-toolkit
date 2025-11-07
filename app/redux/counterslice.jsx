@@ -2,13 +2,13 @@
 import { createSlice } from "@reduxjs/toolkit"
 const counterslice=createSlice({
 
-name:'counter',  // unique name for this piece of state counter
-initialState:{value:0}, // starting value for our state
+name:'counter',  
+initialState:{value:0},
 // reducer for handle state 
 reducers:{ 
 
     increment:(state)=>{
-state.value+=1; // safe update it does not mutate the real state directly 
+state.value+=1; 
 console.log(state);
 
     },
